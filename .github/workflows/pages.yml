@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: chrplr/go-sdl3-wasm
-          ref: v0.1.5
+          ref: v0.1.6
           path: go-sdl3-wasm
 
       - uses: actions/setup-go@v7
