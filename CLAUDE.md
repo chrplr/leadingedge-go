@@ -20,13 +20,17 @@ Deployed to GitHub Pages on every push to `main` by
 bindings not yet upstream, so the workflow:
 
 1. checks out the [chrplr/go-sdl3-wasm](https://github.com/chrplr/go-sdl3-wasm) fork
-   (branch `wasm-render-fixes`) as a sibling,
-2. runs `go mod edit -replace github.com/Zyko0/go-sdl3=../go-sdl3-wasm` **in CI only**,
+   (tag `v0.1.5`, pinned in `pages.yml`) as a sibling,
+2. runs `go mod edit -replace github.com/Zyko0/go-sdl3=../go-sdl3-wasm` and `go mod tidy`
+   **in CI only** (tidy raises the dependencies the fork needs, e.g. purego, x/sys),
 3. builds + bundles with the fork's `wasmsdl` tool, using `web/index.html` as the shell.
 
-**Never commit that `replace`**, and don't commit `*.wasm` or `dist/`. To build locally,
-clone the fork as a sibling and apply the same replace, then
+**Never commit that `replace` or the tidy changes**, and don't commit `*.wasm` or `dist/`. To build locally,
+clone the fork as a sibling at the same tag
+(`git clone -b v0.1.5 https://github.com/chrplr/go-sdl3-wasm ../go-sdl3-wasm`; needs
+Go ≥ 1.26.5) and apply the same replace and tidy, then
 `(cd ../go-sdl3-wasm && go run ./cmd/wasmsdl serve -html "$OLDPWD/web/index.html" "$OLDPWD")`.
+Restore afterwards with `git checkout go.mod go.sum`.
 
 ## Audio
 

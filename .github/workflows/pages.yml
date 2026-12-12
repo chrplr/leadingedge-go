@@ -26,30 +26,35 @@ jobs:
       # The game itself. Its committed go.mod requires the published go-sdl3, so
       # native `go build` / `go get` work unchanged for everyone.
       - name: Checkout game
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: leadingedge-go
 
       # The browser build needs SDL3-compiled-to-Emscripten plus a few js/wasm
       # bindings that aren't in upstream go-sdl3 yet. The fork supplies both the
       # bindings and the `wasmsdl` bundler (which ships sdl.js + sdl.wasm).
+      # Pinned to a fork release tag: bump `ref` to move to a newer one.
       - name: Checkout go-sdl3-wasm fork
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: chrplr/go-sdl3-wasm
-          ref: wasm-render-fixes
+          ref: v0.1.5
           path: go-sdl3-wasm
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: leadingedge-go/go.mod
           cache-dependency-path: leadingedge-go/go.sum
 
       # Redirect go-sdl3 to the sibling fork for this build only. The replace is
       # never committed, so it can't affect native consumers of the module.
+      # The fork may need newer dependencies (purego, x/sys...) than go.mod
+      # lists; tidy raises them, again only in this CI workspace.
       - name: Point go-sdl3 at the fork (js/wasm bindings)
         working-directory: leadingedge-go
-        run: go mod edit -replace github.com/Zyko0/go-sdl3=../go-sdl3-wasm
+        run: |
+          go mod edit -replace github.com/Zyko0/go-sdl3=../go-sdl3-wasm
+          go mod tidy
 
       # wasmsdl compiles the game to wasm (assets are embedded, nothing to copy)
       # and assembles index.html + wasm_exec.js + main.wasm + sdl.js + sdl.wasm.
@@ -61,9 +66,9 @@ jobs:
             -html "$GITHUB_WORKSPACE/leadingedge-go/web/index.html" \
             "$GITHUB_WORKSPACE/leadingedge-go"
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
@@ -77,16 +82,16 @@ jobs:
       # GitHub Pages deployment intermittently fails with "Deployment failed, try
       # again later." Retry up to three times with backoff before giving up.
       - id: deploy1
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
       - if: steps.deploy1.outcome == 'failure'
         run: sleep 20
       - id: deploy2
         if: steps.deploy1.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
       - if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
         run: sleep 30
       - id: deploy3
         if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
