@@ -4,7 +4,7 @@ go 1.26.5
 
 require (
 	github.com/Zyko0/go-sdl3 v0.1.4
-	github.com/chrplr/pgzgo v0.6.1
+	github.com/chrplr/pgzgo v0.6.2
 )
 
 require (
