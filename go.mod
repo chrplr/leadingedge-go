@@ -3,12 +3,12 @@ module github.com/chrplr/leadingedge-go
 go 1.26.5
 
 require (
-	github.com/Zyko0/go-sdl3 v0.1.1
-	github.com/chrplr/pgzgo v0.5.0
+	github.com/Zyko0/go-sdl3 v0.1.4
+	github.com/chrplr/pgzgo v0.6.0
 )
 
 require (
-	github.com/Zyko0/purego-gen v0.0.0-20250727121216-3bcd331a1e0c // indirect
-	github.com/ebitengine/purego v0.10.0 // indirect
-	golang.org/x/sys v0.7.0 // indirect
+	github.com/Zyko0/purego-gen v0.0.2 // indirect
+	github.com/ebitengine/purego v0.10.2 // indirect
+	golang.org/x/sys v0.48.0 // indirect
 )
