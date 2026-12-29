@@ -26,6 +26,8 @@ Racing game.
 
 On a phone or tablet, the browser version shows its controls below the game, or on each side of it when the device is held sideways.
 
+On a laptop with a touchscreen, the on-screen controls are normally hidden. To show them, add `?touch=on` to the address: <https://chrplr.github.io/leadingedge-go/?touch=on>. Likewise, `?touch=off` hides them on a tablet with a keyboard.
+
 The gamepad works in the browser too: press one of its buttons once so the browser makes it available to the page.
 
 **Playing on a non-US keyboard?** The game reads *physical key positions* (US QWERTY layout), not the printed letters — so on an AZERTY or QWERTZ keyboard a labelled key may sit somewhere else. Find each key on the picture below and press the same spot on your own board.
