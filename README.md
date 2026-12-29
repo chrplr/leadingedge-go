@@ -16,13 +16,15 @@ self-contained binary that needs no asset files at run time.
 
 Racing game.
 
-| Action | Keyboard | Gamepad |
-|--------|----------|---------|
-| Steer  | Left / Right | D-pad, or left stick (proportional) |
-| Accelerate | Ctrl, Z, Space, or Enter | A |
-| Brake  | Shift or X | B |
-| Start  | any Accelerate key | A |
-| End race | Esc | — |
+| Action | Keyboard | Gamepad | Phone or tablet |
+|--------|----------|---------|-----------------|
+| Steer  | Left / Right | D-pad, or left stick (proportional) | On-screen pad |
+| Accelerate | Ctrl, Z, Space, or Enter | A | On-screen Accelerate button |
+| Brake  | Shift or X | B | On-screen Brake button |
+| Start  | any Accelerate key | A | Accelerate button |
+| End race | Esc | — | — |
+
+On a phone or tablet, the browser version shows its controls below the game, or on each side of it when the device is held sideways.
 
 The gamepad works in the browser too: press one of its buttons once so the browser makes it available to the page.
 

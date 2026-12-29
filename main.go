@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"math"
 
+	"github.com/Zyko0/go-sdl3/sdl"
 	"github.com/chrplr/pgzgo"
 )
 
@@ -111,6 +112,15 @@ func main() {
 		QuitOnEscape:   &quitOnEscape,
 		// Audio is deliberately nil: leadingedge manages its own mixer so it can
 		// keep its engine-speed and skid sound banks (see audio.go).
+
+		// Shown on phones and tablets, in the browser build only.
+		Touch: &pgzgo.TouchControls{
+			Left: sdl.SCANCODE_LEFT, Right: sdl.SCANCODE_RIGHT,
+			Buttons: []pgzgo.TouchButton{
+				{Label: "Accelerate", Key: sdl.SCANCODE_SPACE},
+				{Label: "Brake", Key: sdl.SCANCODE_X},
+			},
+		},
 	})
 	if err != nil {
 		panic(err)
